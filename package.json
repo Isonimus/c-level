@@ -1,6 +1,6 @@
 {
-  "name": "c-level",
-  "version": "0.1.0",
+  "name": "@isonimus/c-level",
+  "version": "0.1.1",
   "description": "AI-powered executive advisory for software projects. Installs C-level assessment commands into any repo.",
   "keywords": ["ai", "claude", "code-review", "developer-tools", "executive-advisory"],
   "type": "module",

@@ -7,7 +7,7 @@ AI-powered executive advisory for software projects. Point it at any local repos
 The system walks a repository, extracts structured signals (stack, docs, CI/CD, tests, dependencies, security), then runs six specialist analyses before synthesizing them into a prioritized executive brief.
 
 ```
-[Repo] → Ingestion → ┌─ CTO Analysis ─┐
+[Repo] → Ingestion →  ┌─ CTO Analysis ─┐
                       ├─ CPO Analysis ─┤
                       ├─ COO Analysis ─┤ → Research → Synthesis → Report
                       ├─ CMO Analysis ─┤
@@ -15,63 +15,73 @@ The system walks a repository, extracts structured signals (stack, docs, CI/CD, 
                       └─ CSO Analysis ─┘
 ```
 
+The analysis rubrics live in `prompts/` and are model-agnostic markdown — they work with any AI assistant that can read files and follow instructions. Adapter-specific wiring is installed separately per tool.
+
 ## Installation
 
 ```bash
-npx c-level init
+npx @isonimus/c-level init
 ```
 
-The CLI will ask which AI assistant you use and scaffold the right files into the current directory. To install into a specific path:
+The CLI asks which AI assistant you use and scaffolds the right files into the current directory:
 
-```bash
-npx c-level init /path/to/my-project
+```
+  C-Level Advisory System
+
+  Which AI assistant do you use?
+
+    1.  Claude Code  —  Full multi-phase pipeline with slash commands
+    2.  Cursor  —  Agent rules via @rule-name in Cursor Chat
 ```
 
-Non-interactive:
+To install into a specific path or skip the prompt:
 
 ```bash
-npx c-level init --adapter claude-code
+npx @isonimus/c-level init /path/to/my-project
+npx @isonimus/c-level init --adapter claude-code
+npx @isonimus/c-level init --adapter cursor
 ```
 
 **Prerequisites:**
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code/overview) CLI installed and authenticated
-- Internet access required for `/research` and the research phase of `/assess`
+- The AI assistant of your choice (Claude Code or Cursor)
+- Internet access required for competitive research (`/research`, `@research`)
 - Target repository must be readable on the local filesystem
 
-## Usage
+## Usage by Adapter
 
-Once installed, open Claude Code in the repo and run:
+### Claude Code
+
+Open Claude Code in the repo and use slash commands:
 
 ```
-# Full assessment — recommended for first-time analysis
-/assess /path/to/your/repo
-
-# Focused follow-ups
-/cto /path/to/your/repo        # Architecture, tech debt, scalability
-/cpo /path/to/your/repo        # Product clarity, onboarding, UX
-/coo /path/to/your/repo        # CI/CD, observability, ops maturity
-/cmo /path/to/your/repo        # Brand, community, growth
-/cfo /path/to/your/repo        # Cost structure, licensing risk
-/cso /path/to/your/repo        # Security posture, threat model, compliance
-/research <description>         # Competitive landscape only
-/ingest /path/to/your/repo     # Raw signal extraction, no analysis
-/reports                        # List all saved reports
+/assess /path/to/your/repo      # Full pipeline
+/cto /path/to/your/repo        # CTO only
+/cpo /path/to/your/repo        # CPO only
+/coo /path/to/your/repo        # COO only
+/cmo /path/to/your/repo        # CMO only
+/cfo /path/to/your/repo        # CFO only
+/cso /path/to/your/repo        # CSO only
+/research <description>         # Competitive landscape
+/ingest /path/to/your/repo     # Signal extraction only
+/reports                        # List saved reports
 ```
 
-## Commands
+### Cursor
 
-| Command | What it does |
-|---|---|
-| `/assess <repo>` | Full pipeline: Ingest → 6 analyses → Research → Synthesis |
-| `/cto <repo>` | Standalone CTO review (architecture, tech debt, security) |
-| `/cpo <repo>` | Standalone CPO review (product clarity, onboarding, UX signals) |
-| `/coo <repo>` | Standalone COO review (CI/CD, observability, ops maturity) |
-| `/cmo <repo>` | Standalone CMO review (brand, community, growth, distribution) |
-| `/cfo <repo>` | Standalone CFO review (cost structure, licensing risk, financial sustainability) |
-| `/cso <repo>` | Standalone CSO review (security posture, threat model, compliance readiness) |
-| `/research <description>` | Competitive landscape research for a given product |
-| `/ingest <repo>` | Signal extraction only — produces the Ingestion Report without further analysis |
-| `/reports` | List all saved reports in `reports/` |
+In Cursor Chat or Agent, reference rules by name:
+
+```
+@assess /path/to/your/repo
+@cto /path/to/your/repo
+@cpo /path/to/your/repo
+@coo /path/to/your/repo
+@cmo /path/to/your/repo
+@cfo /path/to/your/repo
+@cso /path/to/your/repo
+@research <description>
+@ingest /path/to/your/repo
+@reports
+```
 
 ## Scoring
 
@@ -86,7 +96,7 @@ All assessments use a 1–10 scale:
 
 ## Output
 
-Reports are saved to `reports/<repo_name>_<YYYY-MM-DD>.md`. The `reports/` directory is git-ignored by default — reports often contain proprietary analysis of private codebases. To commit a report, remove it from `.gitignore` or force-add it.
+Reports are saved to `reports/<repo_name>_<YYYY-MM-DD>.md`. The `reports/` directory is git-ignored by default — reports often contain proprietary analysis of private codebases. To commit a report, force-add it with `git add -f`.
 
 ## How It Works
 
@@ -104,7 +114,7 @@ The synthesis weights each dimension: CTO 22% / CPO 22% / CMO 18% / COO 13% / CS
 
 ## Prompt Library
 
-All analysis logic lives in `prompts/`. Commands in `.claude/commands/` are thin orchestration wrappers — edit the prompts to tune the rubrics.
+All analysis logic lives in `prompts/`. These files are the core of the system — edit them to tune the rubrics for your context.
 
 | File | Role |
 |---|---|
@@ -120,4 +130,4 @@ All analysis logic lives in `prompts/`. Commands in `.claude/commands/` are thin
 
 ## Contributing
 
-Improvements to the prompt rubrics are the highest-leverage contribution. Each prompt file is self-contained — read, edit, and validate against a real repository with `/assess`.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to improve rubrics, add new C-level perspectives, or build adapters for additional AI assistants.
