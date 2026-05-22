@@ -1,8 +1,26 @@
 {
   "name": "@isonimus/c-level",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "AI-powered executive advisory for software projects. Installs C-level assessment commands into any repo.",
-  "keywords": ["ai", "claude", "code-review", "developer-tools", "executive-advisory"],
+  "keywords": [
+    "ai",
+    "claude",
+    "claude-code",
+    "cursor",
+    "cursor-rules",
+    "cli",
+    "npx",
+    "code-review",
+    "codebase-analysis",
+    "repo-analysis",
+    "technical-assessment",
+    "due-diligence",
+    "executive-advisory",
+    "developer-tools",
+    "cto",
+    "cpo",
+    "startup"
+  ],
   "type": "module",
   "license": "MIT",
   "repository": {
