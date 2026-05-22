@@ -1,0 +1,10 @@
+---
+description: Standalone CMO marketing assessment — brand, community, growth, distribution. Invoke with: @cmo <repo_path>
+alwaysApply: false
+---
+
+Run a standalone CMO assessment on the repository path the user specified.
+
+1. Read `prompts/ingest.md` and run a quick ingestion pass on the target repository, paying extra attention to README quality, project description, badges, and distribution signals. Produce the Ingestion Report.
+2. Read `prompts/cmo.md` and produce the full CMO Assessment using the Ingestion Report as context. Search the web for community signals (GitHub stars if public, npm downloads, community discussions) where relevant.
+3. Save the output to `reports/<repo_name>_cmo_<YYYY-MM-DD>.md` and confirm the path.

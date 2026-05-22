@@ -1,0 +1,14 @@
+# Reports contain proprietary analysis of private codebases.
+# Remove these lines to commit reports, or force-add individual files with: git add -f reports/foo.md
+reports/*.md
+!reports/.gitkeep
+
+# Node
+node_modules/
+
+# OS / editor noise
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/

@@ -1,0 +1,12 @@
+---
+description: List all saved assessment reports in the reports/ directory, grouped by project. Invoke with: @reports
+alwaysApply: false
+---
+
+List all saved reports in the `reports/` directory.
+
+Run: `ls -lt reports/*.md 2>/dev/null | grep -v '.gitkeep'`
+
+For each report found, show the filename and date. Group by repo name if multiple reports exist for the same project. Summarize how many total reports exist and which repos have been assessed.
+
+If no reports are found, say so and suggest running `@assess <repo_path>` to generate one.

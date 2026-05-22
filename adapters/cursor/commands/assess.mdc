@@ -1,0 +1,33 @@
+---
+description: Run a full C-level executive assessment (CTO, CPO, COO, CMO, CFO, CSO + competitive research + synthesis) on a repository. Invoke with: @assess <repo_path>
+alwaysApply: false
+---
+
+Run a full C-level assessment on the repository path the user specified. Follow these steps in order — complete each phase fully before moving to the next.
+
+## Phase 1: Ingestion
+
+Read `prompts/ingest.md` and follow it exactly on the target repository. Produce the full Ingestion Report before continuing.
+
+## Phase 2: Specialist Analysis (run all six)
+
+Use the Ingestion Report as shared context for all six analyses.
+
+**2a. CTO** — Read `prompts/cto.md` and produce the full CTO Assessment.
+**2b. CPO** — Read `prompts/cpo.md` and produce the full CPO Assessment.
+**2c. COO** — Read `prompts/coo.md` and produce the full COO Assessment.
+**2d. CMO** — Read `prompts/cmo.md` and produce the full CMO Assessment. Search the web for community signals (stars, downloads, discussions) where relevant.
+**2e. CFO** — Read `prompts/cfo.md` and produce the full CFO Assessment.
+**2f. CSO** — Read `prompts/cso.md` and produce the full CSO Assessment.
+
+## Phase 3: Competitive Research
+
+Read `prompts/research.md` and use the product description from the Ingestion Report to conduct competitive research.
+
+## Phase 4: Synthesis
+
+Read `prompts/synthesize.md` and synthesize all reports into the Executive Assessment.
+
+## Phase 5: Save
+
+Save the complete report to `reports/<repo_name>_<YYYY-MM-DD>.md` and confirm the path.
