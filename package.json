@@ -1,0 +1,31 @@
+{
+  "name": "c-level",
+  "version": "0.1.0",
+  "description": "AI-powered executive advisory for software projects. Installs C-level assessment commands into any repo.",
+  "keywords": ["ai", "claude", "code-review", "developer-tools", "executive-advisory"],
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Isonimus/c-level.git"
+  },
+  "homepage": "https://github.com/Isonimus/c-level#readme",
+  "bugs": {
+    "url": "https://github.com/Isonimus/c-level/issues"
+  },
+  "bin": {
+    "c-level": "./bin/c-level.js"
+  },
+  "files": [
+    "bin/",
+    "prompts/",
+    ".claude/",
+    "adapters/"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node bin/c-level.js --help"
+  }
+}

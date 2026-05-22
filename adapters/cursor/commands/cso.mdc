@@ -1,0 +1,10 @@
+---
+description: Standalone CSO security assessment — threat model, vulnerability surface, compliance readiness. Invoke with: @cso <repo_path>
+alwaysApply: false
+---
+
+Run a standalone CSO assessment on the repository path the user specified.
+
+1. Read `prompts/ingest.md` and run a quick ingestion pass on the target repository. Produce the Ingestion Report.
+2. Read `prompts/cso.md` and produce the full CSO Assessment using the Ingestion Report as context.
+3. Save the output to `reports/<repo_name>_cso_<YYYY-MM-DD>.md` and confirm the path.

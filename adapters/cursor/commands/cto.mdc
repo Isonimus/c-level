@@ -1,0 +1,10 @@
+---
+description: Standalone CTO technical assessment — architecture, tech debt, scalability, build process. Invoke with: @cto <repo_path>
+alwaysApply: false
+---
+
+Run a standalone CTO assessment on the repository path the user specified.
+
+1. Read `prompts/ingest.md` and run a quick ingestion pass on the target repository. Produce the Ingestion Report.
+2. Read `prompts/cto.md` and produce the full CTO Assessment using the Ingestion Report as context.
+3. Save the output to `reports/<repo_name>_cto_<YYYY-MM-DD>.md` and confirm the path.

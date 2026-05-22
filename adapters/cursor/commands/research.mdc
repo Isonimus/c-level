@@ -1,0 +1,10 @@
+---
+description: Competitive landscape research for a product. Accepts a repo path or a free-text product description. Invoke with: @research <repo_path or description>
+alwaysApply: false
+---
+
+Run competitive market research for the product or repository the user specified.
+
+1. If the argument looks like a file path, read `prompts/ingest.md` and run ingestion to extract the product description. Otherwise use the argument as the product description directly.
+2. Read `prompts/research.md` and produce the full Market Research Report. Search the web for competitors, feature comparisons, and market positioning.
+3. Save the output to `reports/research_<YYYY-MM-DD>.md` and confirm the path.

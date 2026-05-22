@@ -1,0 +1,10 @@
+---
+description: Standalone CFO financial assessment — cost structure, licensing risk, revenue readiness. Invoke with: @cfo <repo_path>
+alwaysApply: false
+---
+
+Run a standalone CFO assessment on the repository path the user specified.
+
+1. Read `prompts/ingest.md` and run a quick ingestion pass on the target repository, paying extra attention to dependency files, license files, and infrastructure configs. Produce the Ingestion Report.
+2. Read `prompts/cfo.md` and produce the full CFO Assessment using the Ingestion Report as context. Cross-reference with any CTO or COO findings available in the conversation.
+3. Save the output to `reports/<repo_name>_cfo_<YYYY-MM-DD>.md` and confirm the path.

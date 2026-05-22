@@ -1,0 +1,10 @@
+---
+description: Signal extraction only — walks the repository and produces a structured Ingestion Report without running any analysis. Invoke with: @ingest <repo_path>
+alwaysApply: false
+---
+
+Run the ingestion phase on the repository path the user specified.
+
+Read `prompts/ingest.md` and follow it exactly on the target repository. Produce the full Ingestion Report.
+
+Save the output to `reports/<repo_name>_ingest_<YYYY-MM-DD>.md` and confirm the path.
